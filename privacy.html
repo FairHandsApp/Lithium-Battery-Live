@@ -4,9 +4,9 @@
 <style>body{margin:0;background:#0b0e11;color:#e8ecef;font:17px/1.6 system-ui,sans-serif}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.2rem 4rem}h1{font-size:2rem;line-height:1.2;margin:.4rem 0}h2{font-size:1.2rem;color:#5fd38d;margin:2.2rem 0 .4rem}a{color:#6cb8ff}li{margin:.35rem 0}.q{color:#a3adb5;font-size:.95rem}img{border-radius:18px}</style></head><body><main>
 <p><a href="./">Lithium Battery Live</a></p>
 <h1>Privacy policy</h1>
-<p class="q">Applies to the Lithium Battery Live apps for Android and Windows, the software they load on your board, and our relay server. Published by FairHands. Last changed: 24 December 2026</p>
+<p class="q">Applies to the Lithium Battery Live apps for Android and Windows, the software they load on your board, and our relay server. Published by FairHands. Last updated: 27 December 2026</p>
 <h2>In short</h2>
-<p>Your battery history stays on your own devices, and in your own Google Drive if you turn on the backup. When you are away from home, readings pass through our server without being stored. We have no user accounts, no ads and no tracking, and we do not sell or share your data.</p>
+<p>Your battery history stays on your own devices, and in your own Google Drive if you turn on the backup. When you are away from home, readings pass through our server without being stored. We have no user accounts, no ads and no tracking, and we do not sell your data. The optional sharing features below send data at your direction.</p>
 <h2>What stays on your devices</h2>
 <ul>
 <li>Battery readings: voltages, currents, power, charge level, temperatures, alarms and their times.</li>
@@ -16,7 +16,7 @@
 <p>The board itself keeps about the last two days of readings, your Wi-Fi name and Wi-Fi password, the address of your battery, a check value of your PIN, the access key of your apps and its own secret for the relay. It asks public time servers on the internet for the time. The Wi-Fi password goes from the app to your board during setup and is never sent to us.</p>
 <h2>What passes through our server</h2>
 <p>When you are away from home, the app reaches your board through our relay server, which runs at Cloudflare. The connections are encrypted. The relay passes requests and readings on and does not store them. Technically it could read them while they pass.</p>
-<p>The relay stores, for each board: a random-looking internet access number, check values (hashes) of its secret and access keys, and when it was last connected. It uses internet addresses for a moment to stop abuse, and we keep no log of them. The record of a board that was first set up with software 0.5.0 or newer is deleted by itself after 60 days without a connection. Records of older boards are not deleted by themselves. You can also ask us to delete a record, see below. Cloudflare handles the traffic for us under its own <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
+<p>The relay stores, for each board: a random-looking internet access number, check values (hashes) of its secret and access keys, and when it was last connected. It uses internet addresses to limit misuse. For new board registrations, the relay keeps short-lived counts linked to a salted hash of the address for up to a day. The relay does not keep a log of raw internet addresses. A board may register multiple device access-key hashes. The record of a board that was first set up with software 0.5.0 or newer is deleted by itself after 60 days without a connection. Records of older boards are not deleted by themselves. You can also ask us to delete a record, see below. Cloudflare handles the traffic for us under its own <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
 <h2>Google Drive backup (optional)</h2>
 <p>The backup is off until you turn it on and allow it at Google.</p>
 <ul>
@@ -29,6 +29,11 @@
 <h2>Between your own devices</h2>
 <p>At home, your phone and computer can give each other missing history directly over your own Wi-Fi, encrypted. The connection between the app and the board at home is encrypted too. To find the board, the app asks the address at home which board it is; that question is not encrypted and contains none of your data. During the first setup, your phone is joined to the board's own Wi-Fi, which is encrypted with the code of your board.</p>
 <p>App versions before 1.5.0 can also talk to boards with software before 0.5.0. That connection at home is not encrypted. Version 1.5.0 and newer no longer do this.</p>
+<h2>Notifications</h2>
+<p>Notifications are generated on your phone or PC when enabled. The phone can check the board in the background over your network, including through the relay when away. No push service is used. Android can delay background checks. Notifications may be shown on the lock screen depending on your device settings.</p>
+<h2>Ask AI about my battery</h2>
+<p>The app creates a report from the time range you choose. It can include dates and times, voltages, current, charge level, temperatures, cell statistics, alarms, and any question you type. The report does not add your name, Wi-Fi details, PIN, setup code, or access key. Battery use and timestamps can show household routines.</p>
+<p>Choosing another app hands it the report or question. You can also copy the report to your device clipboard or save it as a file. We do not receive the report or send it to an AI service ourselves. The app you select handles what you share under its own terms and privacy policy. Android temporarily caches a separate file for each share and clears older exports when you share again. Delete any saved files or copies in the receiving app separately.</p>
 <h2>Deleting your data</h2>
 <p>Clear the history in the app, delete the Drive backup in the app, and uninstall the app. On Windows, the history folder that you chose stays until you delete it yourself. The relay's record of a board that was first set up with software 0.5.0 or newer goes by itself after 60 days without a connection. To have a record deleted sooner, or the record of an older board:</p>
 <ol>
