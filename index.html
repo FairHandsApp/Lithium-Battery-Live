@@ -1,23 +1,711 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lithium Battery Live</title><meta name="description" content="See live readings and history of your lithium battery from anywhere.">
-<style>body{margin:0;background:#0b0e11;color:#e8ecef;font:17px/1.6 system-ui,sans-serif}main{max-width:44rem;margin:0 auto;padding:2.5rem 1.2rem 4rem}h1{font-size:2rem;line-height:1.2;margin:.4rem 0}h2{font-size:1.2rem;color:#5fd38d;margin:2.2rem 0 .4rem}a{color:#6cb8ff}li{margin:.35rem 0}.q{color:#a3adb5;font-size:.95rem}img{border-radius:18px}</style></head><body><main>
-<img src="icon512.png" width="88" height="88" alt="">
-<h1>Lithium Battery Live</h1>
-<p>See live readings and history of your lithium battery from anywhere. For batteries with a JK BMS. Other brands can be tried, but are not tested by us.</p>
-<h2>What it does</h2>
-<ul>
-<li>Shows charge level, voltage, current, power, temperatures and every cell.</li>
-<li>Keeps the history on your own phone and computer, with charts and CSV files.</li>
-<li>Works at home over Wi-Fi and away from home over the internet.</li>
-</ul>
-<h2>What you need</h2>
-<p>A lithium battery with a Bluetooth BMS, and an ESP32-S3 board that you buy yourself. The app loads the board's software and sets it up. The board stays near the battery and passes its readings to your app.</p>
-<h2>Why the app can ask for Google Drive</h2>
-<p>The backup is optional and off until you turn it on. If you do, the app asks for permission to store its own data in your Google Drive (the scope <code>drive.appdata</code>). It uses this only to save your battery history in a hidden folder that belongs to this app, and to bring it back on your other devices. It cannot see any other file in your Drive.</p>
-<h2>Privacy</h2>
-<p>No account with us, no ads, no tracking. Read the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms of use</a>.</p>
-<h2>Contact</h2>
-<p><a href="mailto:fairhands.app@gmail.com">fairhands.app@gmail.com</a></p>
-<p class="q">Published by FairHands. Lithium Battery Live is an independent app. It is not made, approved or supported by JK BMS or any other battery or BMS maker. Their names belong to them and are used only to say what the app works with.</p>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081714">
+<meta name="description" content="Lithium Battery Live — monitor your lithium battery from anywhere over the internet. Live battery readings, cell voltages and history on Android and Windows.">
+<title>Lithium Battery Live — Your Battery. Anywhere.</title>
+<link rel="icon" href="icon512.png">
+<meta property="og:title" content="Lithium Battery Live">
+<meta property="og:description" content="Your battery. Anywhere. Monitor your lithium battery from your phone or PC.">
+<meta property="og:image" content="https://fairhandsapp.github.io/Lithium-Battery-Live/icon512.png">
+<meta property="og:type" content="website">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: #081714;
+    color: #eef8f3;
+    font: 16px/1.65 system-ui, -apple-system, sans-serif;
+}
+a {
+    color: #83e9b5;
+}
+a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+header, main, footer {
+    max-width: 1180px;
+    margin: auto;
+    padding: 24px;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 750;
+}
+.brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+nav a {
+    text-decoration: none;
+    color: #b7d2c6;
+    font-size: 14px;
+}
+nav a:hover {
+    color: white;
+}
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 65px 0 80px;
+}
+h1 {
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+    margin: 16px 0 24px;
+}
+h1 span {
+    color: #83e9b5;
+}
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    margin: 12px 0 24px;
+}
+h3 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+p {
+    color: #b7d2c6;
+    margin: 0 0 16px;
+}
+.hero-description {
+    font-size: 19px;
+    max-width: 540px;
+}
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #83e9b5;
+    font-weight: 750;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 16px;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    background: #83e9b5;
+    color: #09251a;
+    font-weight: 750;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    background: #a3f4ca;
+}
+.btn.secondary {
+    background: #152e27;
+    color: white;
+    border: 1px solid #39584b;
+}
+.btn.secondary:hover {
+    background: #234538;
+}
+.btn svg {
+    width: 23px;
+    height: 23px;
+}
+.small {
+    font-size: 13px;
+}
+.panel {
+    background: linear-gradient(145deg, #193a30, #10251f);
+    border: 1px solid #36584b;
+    border-radius: 28px;
+    padding: 26px;
+    box-shadow: 0 24px 80px #0005;
+}
+.paneltop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.paneltop img {
+    width: 48px;
+    border-radius: 12px;
+}
+.status {
+    color: #83e9b5;
+    background: #83e9b512;
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.charge {
+    font-size: 4.5rem;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.06em;
+}
+.track {
+    height: 12px;
+    background: #28483c;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 14px 0 22px;
+}
+.track i {
+    display: block;
+    width: 78%;
+    height: 100%;
+    background: linear-gradient(90deg, #37b87b, #83e9b5);
+    border-radius: 20px;
+}
+.metrics, .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+.metric, .card {
+    background: #10271f;
+    border: 1px solid #29483b;
+    border-radius: 16px;
+    padding: 18px;
+}
+.metric strong {
+    display: block;
+    font-size: 1.3rem;
+}
+.metric span {
+    font-size: 12px;
+    color: #b7d2c6;
+}
+.graph {
+    width: 100%;
+    height: auto;
+    margin: 16px 0 0;
+}
+.section {
+    padding: 55px 0;
+    border-top: 1px solid #29483b;
+}
+.card {
+    padding: 26px;
+}
+.card p {
+    margin: 0;
+}
+.card .symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #83e9b512;
+    color: #83e9b5;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+.steps {
+    padding-left: 24px;
+    color: #d6e9df;
+}
+.steps li {
+    padding: 8px 0;
+}
+.steps li::marker {
+    color: #83e9b5;
+    font-weight: bold;
+}
+.brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 16px;
+}
+.brands span {
+    padding: 8px 18px;
+    background: #10271f;
+    border: 1px solid #36584b;
+    border-radius: 8px;
+    font-weight: 650;
+}
+.cta {
+    background: linear-gradient(135deg, #1a4836, #10271f);
+    border: 1px solid #36584b;
+    border-radius: 24px;
+    padding: 40px;
+    margin: 30px 0;
+    text-align: center;
+}
+.cta .actions {
+    justify-content: center;
+}
+details {
+    border-bottom: 1px solid #29483b;
+    padding: 16px 0;
+}
+summary {
+    cursor: pointer;
+    font-weight: 650;
+}
+details p {
+    margin: 14px 0 0;
+}
+footer {
+    border-top: 1px solid #29483b;
+    font-size: 13px;
+    color: #b7d2c6;
+}
+footer a {
+    display: inline-block;
+    margin: 0 18px 12px 0;
+}
+@media (max-width: 760px) {
+    .hero, .split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .hero {
+        padding: 35px 0 50px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .metrics {
+        gap: 8px;
+    }
+    .metric {
+        padding: 10px;
+    }
+    .metric strong {
+        font-size: 1.1rem;
+    }
+    nav {
+        gap: 14px;
+    }
+    .panel {
+        padding: 18px;
+    }
+    .cta {
+        padding: 26px 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .btn {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="./">
+        <img src="icon512.png" alt="Lithium Battery Live logo">
+        Lithium Battery Live
+    </a>
+    <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#setup">Setup</a>
+        <a href="#download">Download</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">Smart lithium battery monitoring</div>
+
+        <h1>Your battery.<br><span>Anywhere.</span></h1>
+
+        <p class="hero-description">
+            Monitor your lithium battery from anywhere over the
+            internet. Know how much power you have left, see how
+            your battery is performing, and stay connected even
+            when you are away from home.
+        </p>
+
+        <div class="actions">
+            <a class="btn" href="https://apps.microsoft.com/detail/9P3NL0CG0PXH">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v9H2zm11 0h9v9h-9z"/>
+                </svg>
+                Microsoft Store
+            </a>
+
+            <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.batterygateway.app">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2l18 10L3 22z"/>
+                </svg>
+                Google Play
+            </a>
+        </div>
+
+        <p class="small">
+            Available for Windows and Android.
+            Android availability may depend on testing access.
+        </p>
+    </div>
+
+    <div class="panel" aria-label="Illustrative battery dashboard">
+        <div class="paneltop">
+            <img src="icon512.png" alt="">
+            <span class="status">Example dashboard</span>
+        </div>
+
+        <p style="margin:24px 0 0">Battery charge</p>
+        <div class="charge">78<span style="font-size:2rem">%</span></div>
+
+        <div class="track"><i></i></div>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Voltage</span>
+                <strong>26.4 V</strong>
+            </div>
+            <div class="metric">
+                <span>Power</span>
+                <strong>420 W</strong>
+            </div>
+            <div class="metric">
+                <span>Temperature</span>
+                <strong>27°C</strong>
+            </div>
+        </div>
+
+        <p style="margin:24px 0 0">Battery history</p>
+
+        <svg class="graph" viewBox="0 0 400 110" role="img" aria-label="Illustrative battery history chart">
+            <path d="M0 25H400 M0 60H400 M0 95H400"
+                  stroke="#35574a" fill="none"/>
+            <path d="M0 84L35 79 70 86 105 62 140 67 175 43 210 48 245 29 280 39 315 20 350 27 400 12V110H0Z"
+                  fill="#80e8b1" opacity=".12"/>
+            <path d="M0 84L35 79 70 86 105 62 140 67 175 43 210 48 245 29 280 39 315 20 350 27 400 12"
+                  stroke="#80e8b1" stroke-width="3"
+                  stroke-linejoin="round" fill="none"/>
+        </svg>
+
+        <p class="small">Illustrative readings, not an actual app screenshot.</p>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="eyebrow">Know your battery better</div>
+    <h2>Everything that matters, in one place.</h2>
+
+    <div class="cards">
+
+        <article class="card">
+            <div class="symbol">⚡</div>
+            <h3>Live battery readings</h3>
+            <p>
+                See charge level, voltage, current, power,
+                temperature and individual cell readings.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="symbol">◎</div>
+            <h3>Monitor from anywhere</h3>
+            <p>
+                Check your battery over home Wi-Fi or the
+                internet, even when you are away from home.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="symbol">↗</div>
+            <h3>Battery history</h3>
+            <p>
+                Understand your charging and power usage
+                with historical readings, charts and CSV files.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="symbol">▥</div>
+            <h3>Individual battery cells</h3>
+            <p>
+                View individual cell voltages and keep an eye
+                on differences between your battery cells.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="symbol">☁</div>
+            <h3>Optional cloud backup</h3>
+            <p>
+                Back up your battery history to your own
+                Google Drive and restore it on other devices.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="symbol">▣</div>
+            <h3>Phone and computer</h3>
+            <p>
+                Monitor your battery from your Android phone
+                or Windows computer.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="section" id="compatibility">
+    <div class="eyebrow">Battery compatibility</div>
+    <h2>Made for lithium batteries.</h2>
+
+    <p>
+        Designed for lithium batteries equipped with a
+        compatible Bluetooth battery management system (BMS).
+    </p>
+
+    <div class="brands">
+        <span>JK BMS</span>
+        <span>JBD</span>
+        <span>Daly</span>
+        <span>ANT</span>
+        <span>LiTime</span>
+    </div>
+
+    <p class="small">
+        Tested with JK BMS. Other listed brands can be tried,
+        but compatibility has not been verified by us.
+        Compatibility may vary by battery model.
+    </p>
+</section>
+
+<section class="section split" id="setup">
+
+    <div>
+        <div class="eyebrow">Getting started</div>
+        <h2>From Bluetooth to anywhere.</h2>
+
+        <p>
+            You no longer need to stand next to your battery
+            every time you want to check it.
+        </p>
+
+        <p>
+            A small ESP32-S3 board stays near your battery
+            and sends its readings to your phone or computer.
+        </p>
+    </div>
+
+    <div>
+        <h3>Four simple steps</h3>
+
+        <ol class="steps">
+            <li>Install Lithium Battery Live on your phone or PC.</li>
+            <li>Get a compatible ESP32-S3 board.</li>
+            <li>Follow the app instructions to set up the board and connect it to Wi-Fi.</li>
+            <li>Start monitoring your battery from home or away.</li>
+        </ol>
+
+        <p class="small">
+            The board is purchased separately. A compatible
+            Bluetooth BMS is required for live battery monitoring.
+        </p>
+    </div>
+
+</section>
+
+<section class="section split">
+
+    <div>
+        <div class="eyebrow">Privacy by choice</div>
+        <h2>Your battery.<br>Your data.</h2>
+
+        <p>
+            No account with us. No ads. No tracking.
+            Your battery history is stored on your devices.
+        </p>
+
+        <p>
+            Google Drive backup is optional and uses the
+            app's own hidden storage area. The app cannot
+            access your other Google Drive files through
+            this permission.
+        </p>
+
+        <a href="privacy.html">Read our privacy policy</a>
+    </div>
+
+    <div>
+        <div class="eyebrow">Try before setting up</div>
+        <h2>Explore demo mode.</h2>
+
+        <p>
+            Don't have your board yet? Explore the app
+            using simulated battery readings and see
+            how battery monitoring works.
+        </p>
+
+        <p>
+            Live battery monitoring requires compatible
+            hardware and a completed setup.
+        </p>
+    </div>
+
+</section>
+
+<section class="section" id="faq">
+    <div class="eyebrow">Questions and answers</div>
+    <h2>Frequently asked questions</h2>
+
+    <details>
+        <summary>Can I monitor my battery when I am away from home?</summary>
+        <p>
+            Yes. Once your compatible board and internet
+            connection are configured, you can view your
+            battery readings remotely.
+        </p>
+    </details>
+
+    <details>
+        <summary>Do I need additional hardware?</summary>
+        <p>
+            Yes. Live monitoring requires a compatible
+            Bluetooth BMS and an ESP32-S3 board.
+            You purchase the board separately.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I use the app without a battery?</summary>
+        <p>
+            Yes. Demo mode lets you explore the app using
+            simulated battery readings.
+        </p>
+    </details>
+
+    <details>
+        <summary>Is this the official JK BMS app?</summary>
+        <p>
+            No. Lithium Battery Live is an independent
+            application published by FairHands. It is not
+            affiliated with any battery or BMS manufacturer.
+        </p>
+    </details>
+
+    <details>
+        <summary>Do I have to use Google Drive?</summary>
+        <p>
+            No. Google Drive backup is optional.
+            Battery monitoring does not require enabling
+            Google Drive backup.
+        </p>
+    </details>
+
+    <details>
+        <summary>How can I get help?</summary>
+        <p>
+            Email us at
+            <a href="mailto:fairhands.app@gmail.com">
+                fairhands.app@gmail.com
+            </a>
+            for setup assistance and support.
+        </p>
+    </details>
+</section>
+
+<section class="cta" id="download">
+    <div class="eyebrow">Get started today</div>
+    <h2>Take your battery with you.</h2>
+
+    <p>Download Lithium Battery Live for Android or Windows.</p>
+
+    <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.batterygateway.app">
+            Google Play
+        </a>
+
+        <a class="btn secondary" href="https://apps.microsoft.com/detail/9P3NL0CG0PXH">
+            Microsoft Store
+        </a>
+    </div>
+
+    <p class="small">
+        Already using a Windows PC?
+        <a href="ms-windows-store://pdp/?ProductId=9P3NL0CG0PXH">
+            Open directly in the Microsoft Store app
+        </a>
+    </p>
+</section>
+
+</main>
+
+<footer>
+
+    <a class="brand" href="./" style="margin-bottom:18px">
+        <img src="icon512.png" alt="">
+        Lithium Battery Live
+    </a>
+
+    <p>Published by FairHands.</p>
+
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="mailto:fairhands.app@gmail.com">Contact &amp; Support</a>
+
+    <p>
+        Lithium Battery Live is an independent application.
+        It is not made, approved, endorsed or supported by
+        JK BMS or any other battery or BMS manufacturer.
+        All brand names belong to their respective owners.
+    </p>
+
+    <p>© 2026 FairHands. All rights reserved.</p>
+
+</footer>
+
+</body>
+</html>
