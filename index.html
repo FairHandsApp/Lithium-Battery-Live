@@ -1,711 +1,307 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081714">
-<meta name="description" content="Lithium Battery Live — monitor your lithium battery from anywhere over the internet. Live battery readings, cell voltages and history on Android and Windows.">
-<title>Lithium Battery Live — Your Battery. Anywhere.</title>
+<meta name="theme-color" content="#0a5be0">
+<title>Lithium Battery Live: see your battery from anywhere</title>
+<meta name="description" content="See your lithium battery from anywhere, free from Bluetooth range. Live readings, history of every cell, JK BMS settings over the internet, notifications and Ask AI. Free, no account.">
+<link rel="canonical" href="https://fairhandsapp.github.io/Lithium-Battery-Live/">
 <link rel="icon" href="icon512.png">
-<meta property="og:title" content="Lithium Battery Live">
-<meta property="og:description" content="Your battery. Anywhere. Monitor your lithium battery from your phone or PC.">
-<meta property="og:image" content="https://fairhandsapp.github.io/Lithium-Battery-Live/icon512.png">
 <meta property="og:type" content="website">
-
+<meta property="og:site_name" content="Lithium Battery Live">
+<meta property="og:url" content="https://fairhandsapp.github.io/Lithium-Battery-Live/">
+<meta property="og:title" content="Lithium Battery Live: see your battery from anywhere">
+<meta property="og:description" content="Free from Bluetooth range. Live readings, history of every cell, JK BMS settings over the internet, notifications and Ask AI.">
+<meta property="og:image" content="https://fairhandsapp.github.io/Lithium-Battery-Live/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lithium Battery Live: see your battery from anywhere">
+<meta name="twitter:description" content="Free from Bluetooth range. Live readings, history of every cell, JK BMS settings over the internet, notifications and Ask AI.">
+<meta name="twitter:image" content="https://fairhandsapp.github.io/Lithium-Battery-Live/img/share.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Lithium Battery Live",
+  "url": "https://fairhandsapp.github.io/Lithium-Battery-Live/",
+  "image": "https://fairhandsapp.github.io/Lithium-Battery-Live/icon512.png",
+  "screenshot": "https://fairhandsapp.github.io/Lithium-Battery-Live/img/pc_status.webp",
+  "description": "See your lithium battery from anywhere over the internet: live readings, history of every cell, JK BMS settings, notifications and Ask AI. Needs a battery with a compatible Bluetooth BMS and an ESP32-S3 board, bought separately.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, Android",
+  "downloadUrl": "https://apps.microsoft.com/detail/9P3NL0CG0PXH",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "FairHands", "email": "fairhands.app@gmail.com" }
+}
+</script>
 <style>
-* {
-    box-sizing: border-box;
+@font-face{font-family:Figtree;src:url(img/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--blue:#0a5be0;--navy:#071f4d;--ink:#0b1f3f;--soft:#4a5b78;--ice:#e6f3ff;--green:#5fe08d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:800}
+h2{font-size:clamp(1.95rem,4vw,2.9rem);font-weight:800;margin-bottom:18px}
+h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-bottom:6px}
+p{margin:0 0 16px;max-width:60ch}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:4px;border-radius:6px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.note{font-size:15px;color:var(--soft)}
+.dark{background:var(--navy);color:#fff}.dark p,.dark .note{color:#c3d5f3}
+.ice{background:var(--ice)}
+.btn{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:12px 24px;border-radius:14px;background:var(--green);color:#06291a;font-weight:750;text-decoration:none}
+.get2{display:flex;flex-wrap:wrap;gap:12px}
+.btn:hover{background:#82eda8}.btn svg{width:21px;height:21px;flex:none}
+/* device frames: only the picture inside changes when new screenshots come */
+.phone{width:min(100%,300px);padding:9px;border-radius:44px;background:#0c1016;box-shadow:0 0 0 2px #3a4352,0 30px 60px #02112e59;margin:auto}
+.phone img{border-radius:35px;width:100%}
+.pc{padding:10px 10px 0;border-radius:18px 18px 0 0;background:#0c1016;box-shadow:0 0 0 2px #3a4352}
+.pc img{border-radius:9px 9px 0 0;width:100%}
+.base{height:16px;margin:0 -4.5%;border-radius:3px 3px 14px 14px;background:linear-gradient(#cdd6e2,#8d9bb0);box-shadow:0 26px 40px #02112e4d}
+
+.hero{background:linear-gradient(#0a55d8,#0b6bf0 55%,#2196ff);color:#fff;position:relative;overflow:hidden;padding:0 max(5vw,20px)}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;color:inherit;text-decoration:none}
+.brand img{width:42px;border-radius:10px;box-shadow:0 0 0 1px #ffffff40}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}nav a{color:#fff;text-decoration:none;padding:8px 0;font-size:16px}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,56px) 0 clamp(64px,8vw,110px);position:relative;z-index:1}
+.top p{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.5;margin:22px 0 28px;max-width:34em}
+.top .fine{font-size:15px;margin:18px 0 0}
+.devices{position:relative;padding:0 4% 7% 15%}
+.devices .phone{position:absolute;left:0;bottom:0;width:31%;padding:1.1%;border-radius:clamp(16px,2.6vw,30px)}
+.devices .phone img{border-radius:clamp(13px,2.2vw,25px)}
+.cloud{position:absolute;fill:#fff;overflow:visible}
+.c1{width:760px;right:-190px;bottom:-150px;opacity:.2}.c2{width:420px;left:-150px;bottom:-120px;opacity:.14}
+
+.path{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.path li{position:relative;padding-right:24px}
+.path svg{width:84px;height:84px;display:block;margin-bottom:18px;background:#fff;position:relative;z-index:1}
+.path li:not(:last-child):before{content:"";position:absolute;left:96px;right:12px;top:41px;border-top:3px dashed #7db4ff}
+.path li:not(:last-child):after{content:attr(data-by);position:absolute;left:96px;right:12px;top:8px;text-align:center;font-size:15px;font-weight:650;color:var(--blue)}
+.path p{font-size:16px;color:var(--soft);margin:0}
+
+.asks{list-style:none;margin:26px 0;padding:0;display:grid;gap:10px}
+.asks li{background:#12356f;border-radius:18px 18px 18px 5px;padding:13px 18px;width:fit-content;max-width:100%;font-weight:550}
+.proof{margin-top:clamp(48px,7vw,88px)}.proof h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em}
+.answers{display:flex;gap:24px;margin-top:28px;align-items:flex-start}figure{margin:0;flex:var(--r) 1 0}
+figure img{width:100%;border-radius:20px;box-shadow:0 0 0 1px #ffffff2e}figcaption{margin-top:14px;font-size:16px;line-height:1.45;color:#c3d5f3}figcaption b{display:block;color:#fff}
+.big{font-size:clamp(5rem,13vw,9.5rem);font-weight:850;line-height:.85;letter-spacing:-.06em;color:var(--blue);margin-bottom:18px}
+.tells{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tells li{display:grid;grid-template-columns:44px 1fr;gap:14px;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 10px 26px #06245a2e;font-size:16px;line-height:1.4}
+.tells img{border-radius:11px}.tells b{display:block}.sky{background:#0b6bf0;color:#fff}.sky p{color:#fff}.sky .note{color:#fff}
+.own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:48px}.own p{font-size:16px;color:var(--soft);margin:0}
+ul.need{margin:32px 0 0;padding:0;list-style:none}
+.once{margin-top:clamp(56px,7vw,88px)}.ways{align-items:start;margin-top:30px}.ways h3{font-size:1.35rem;margin-bottom:16px}
+.soon{background:#fff;border-radius:16px;padding:16px 20px;font-size:16px;margin:8px 0 0}.demo{margin:32px 0 0}
+ol.do{margin:0;padding-left:1.4em}ol.do li{padding:0 0 14px 8px}ol.do li::marker{font-weight:800;color:var(--blue)}
+details{border-top:1px solid #d5dfec}details:last-of-type{border-bottom:1px solid #d5dfec}
+summary{cursor:pointer;font-weight:650;padding:17px 0;font-size:1.1rem}details p{color:var(--soft);padding-bottom:6px}
+.get{text-align:center}.get img{width:112px;margin:0 auto 26px;border-radius:25px;box-shadow:0 0 0 1px #ffffff30}.get p{margin-inline:auto}
+footer{background:#051738;color:#b9cbea;padding:44px max(5vw,20px);font-size:15px}footer a{color:#fff;margin-right:22px;display:inline-block;padding:6px 0}footer p{margin:14px 0 0;max-width:80ch}
+@media(max-width:860px){
+ .two,.top{grid-template-columns:minmax(0,1fr)}
+ .path{grid-template-columns:minmax(0,1fr);gap:0}
+ .path li{padding:0 0 46px 108px;min-height:130px}.path li:last-child{padding-bottom:0;min-height:0}
+ .path svg{position:absolute;left:0;top:0}
+ .path li:not(:last-child):before{left:41px;right:auto;top:88px;bottom:4px;border-top:0;border-left:3px dashed #7db4ff}
+ .path li:not(:last-child):after{left:108px;right:0;top:auto;bottom:14px;text-align:left}
+ .own{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pic{order:2}.c1{width:430px;right:-170px;bottom:-190px}.c2{display:none}
 }
-html {
-    scroll-behavior: smooth;
-}
-body {
-    margin: 0;
-    background: #081714;
-    color: #eef8f3;
-    font: 16px/1.65 system-ui, -apple-system, sans-serif;
-}
-a {
-    color: #83e9b5;
-}
-a:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 5px;
-}
-header, main, footer {
-    max-width: 1180px;
-    margin: auto;
-    padding: 24px;
-}
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 750;
-}
-.brand img {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-}
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-nav a {
-    text-decoration: none;
-    color: #b7d2c6;
-    font-size: 14px;
-}
-nav a:hover {
-    color: white;
-}
-.hero {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
-    gap: 48px;
-    padding: 65px 0 80px;
-}
-h1 {
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
-    line-height: 1.04;
-    letter-spacing: -0.055em;
-    margin: 16px 0 24px;
-}
-h1 span {
-    color: #83e9b5;
-}
-h2 {
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-    margin: 12px 0 24px;
-}
-h3 {
-    margin: 0 0 8px;
-    font-size: 1.2rem;
-}
-p {
-    color: #b7d2c6;
-    margin: 0 0 16px;
-}
-.hero-description {
-    font-size: 19px;
-    max-width: 540px;
-}
-.eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #83e9b5;
-    font-weight: 750;
-}
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 28px 0 16px;
-}
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 13px 20px;
-    border-radius: 12px;
-    background: #83e9b5;
-    color: #09251a;
-    font-weight: 750;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s;
-}
-.btn:hover {
-    transform: translateY(-2px);
-    background: #a3f4ca;
-}
-.btn.secondary {
-    background: #152e27;
-    color: white;
-    border: 1px solid #39584b;
-}
-.btn.secondary:hover {
-    background: #234538;
-}
-.btn svg {
-    width: 23px;
-    height: 23px;
-}
-.small {
-    font-size: 13px;
-}
-.panel {
-    background: linear-gradient(145deg, #193a30, #10251f);
-    border: 1px solid #36584b;
-    border-radius: 28px;
-    padding: 26px;
-    box-shadow: 0 24px 80px #0005;
-}
-.paneltop {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-.paneltop img {
-    width: 48px;
-    border-radius: 12px;
-}
-.status {
-    color: #83e9b5;
-    background: #83e9b512;
-    border-radius: 30px;
-    padding: 6px 12px;
-    font-size: 12px;
-}
-.charge {
-    font-size: 4.5rem;
-    font-weight: 750;
-    line-height: 1.2;
-    letter-spacing: -0.06em;
-}
-.track {
-    height: 12px;
-    background: #28483c;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 14px 0 22px;
-}
-.track i {
-    display: block;
-    width: 78%;
-    height: 100%;
-    background: linear-gradient(90deg, #37b87b, #83e9b5);
-    border-radius: 20px;
-}
-.metrics, .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-}
-.metric, .card {
-    background: #10271f;
-    border: 1px solid #29483b;
-    border-radius: 16px;
-    padding: 18px;
-}
-.metric strong {
-    display: block;
-    font-size: 1.3rem;
-}
-.metric span {
-    font-size: 12px;
-    color: #b7d2c6;
-}
-.graph {
-    width: 100%;
-    height: auto;
-    margin: 16px 0 0;
-}
-.section {
-    padding: 55px 0;
-    border-top: 1px solid #29483b;
-}
-.card {
-    padding: 26px;
-}
-.card p {
-    margin: 0;
-}
-.card .symbol {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #83e9b512;
-    color: #83e9b5;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    font-size: 24px;
-}
-.split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-}
-.steps {
-    padding-left: 24px;
-    color: #d6e9df;
-}
-.steps li {
-    padding: 8px 0;
-}
-.steps li::marker {
-    color: #83e9b5;
-    font-weight: bold;
-}
-.brands {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 24px 0 16px;
-}
-.brands span {
-    padding: 8px 18px;
-    background: #10271f;
-    border: 1px solid #36584b;
-    border-radius: 8px;
-    font-weight: 650;
-}
-.cta {
-    background: linear-gradient(135deg, #1a4836, #10271f);
-    border: 1px solid #36584b;
-    border-radius: 24px;
-    padding: 40px;
-    margin: 30px 0;
-    text-align: center;
-}
-.cta .actions {
-    justify-content: center;
-}
-details {
-    border-bottom: 1px solid #29483b;
-    padding: 16px 0;
-}
-summary {
-    cursor: pointer;
-    font-weight: 650;
-}
-details p {
-    margin: 14px 0 0;
-}
-footer {
-    border-top: 1px solid #29483b;
-    font-size: 13px;
-    color: #b7d2c6;
-}
-footer a {
-    display: inline-block;
-    margin: 0 18px 12px 0;
-}
-@media (max-width: 760px) {
-    .hero, .split {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-    .hero {
-        padding: 35px 0 50px;
-    }
-    .cards {
-        grid-template-columns: 1fr;
-    }
-    .metrics {
-        gap: 8px;
-    }
-    .metric {
-        padding: 10px;
-    }
-    .metric strong {
-        font-size: 1.1rem;
-    }
-    nav {
-        gap: 14px;
-    }
-    .panel {
-        padding: 18px;
-    }
-    .cta {
-        padding: 26px 16px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-    .btn {
-        transition: none;
-    }
-}
+@media(max-width:700px){.answers{overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-20px;padding:2px 20px 12px;scroll-padding:20px}figure{flex:none;width:calc(var(--r)*440px);min-width:230px;max-width:min(78vw,340px);scroll-snap-align:start}}
+@media(max-width:480px){.own{grid-template-columns:minmax(0,1fr);gap:22px}nav{gap:0 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
 
+<div class="hero">
+<svg class="cloud c1" viewBox="0 0 380 260" aria-hidden="true"><path d="M85 260a85 85 0 0 1-6-170A120 120 0 0 1 300 78a92 92 0 0 1-5 182z"/></svg>
+<svg class="cloud c2" viewBox="0 0 380 260" aria-hidden="true"><path d="M85 260a85 85 0 0 1-6-170A120 120 0 0 1 300 78a92 92 0 0 1-5 182z"/></svg>
+<div class="in">
 <header>
-    <a class="brand" href="./">
-        <img src="icon512.png" alt="Lithium Battery Live logo">
-        Lithium Battery Live
-    </a>
-    <nav aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#setup">Setup</a>
-        <a href="#download">Download</a>
-    </nav>
+  <a class="brand" href="./"><img src="icon512.png" width="42" height="42" alt="">Lithium Battery Live</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#setup">What you need</a><a href="#faq">Questions</a><a href="#download">Download</a></nav>
 </header>
-
-<main>
-
-<section class="hero">
-    <div>
-        <div class="eyebrow">Smart lithium battery monitoring</div>
-
-        <h1>Your battery.<br><span>Anywhere.</span></h1>
-
-        <p class="hero-description">
-            Monitor your lithium battery from anywhere over the
-            internet. Know how much power you have left, see how
-            your battery is performing, and stay connected even
-            when you are away from home.
-        </p>
-
-        <div class="actions">
-            <a class="btn" href="https://apps.microsoft.com/detail/9P3NL0CG0PXH">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v9H2zm11 0h9v9h-9z"/>
-                </svg>
-                Microsoft Store
-            </a>
-
-            <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.batterygateway.app">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M3 2l18 10L3 22z"/>
-                </svg>
-                Google Play
-            </a>
-        </div>
-
-        <p class="small">
-            Available for Windows and Android.
-            Android availability may depend on testing access.
-        </p>
+<main class="top">
+  <div>
+    <h1>See your battery from anywhere</h1>
+    <p>Bluetooth stops a few metres from the battery. Lithium Battery Live carries on over the internet, so you can check your battery from work, from the road or from the sofa.</p>
+    <div class="get2">
+      <a class="btn" href="https://apps.microsoft.com/detail/9P3NL0CG0PXH"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.4v9.4H2zM12.6 2H22v9.4h-9.4zM2 12.6h9.4V22H2zM12.6 12.6H22V22h-9.4z"/></svg>Microsoft Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.batterygateway.app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2.6v18.8c0 .8.9 1.3 1.6.8l14-9.4a1 1 0 0 0 0-1.6l-14-9.4C5.9 1.3 5 1.8 5 2.6z"/></svg>Google Play</a>
     </div>
-
-    <div class="panel" aria-label="Illustrative battery dashboard">
-        <div class="paneltop">
-            <img src="icon512.png" alt="">
-            <span class="status">Example dashboard</span>
-        </div>
-
-        <p style="margin:24px 0 0">Battery charge</p>
-        <div class="charge">78<span style="font-size:2rem">%</span></div>
-
-        <div class="track"><i></i></div>
-
-        <div class="metrics">
-            <div class="metric">
-                <span>Voltage</span>
-                <strong>26.4 V</strong>
-            </div>
-            <div class="metric">
-                <span>Power</span>
-                <strong>420 W</strong>
-            </div>
-            <div class="metric">
-                <span>Temperature</span>
-                <strong>27°C</strong>
-            </div>
-        </div>
-
-        <p style="margin:24px 0 0">Battery history</p>
-
-        <svg class="graph" viewBox="0 0 400 110" role="img" aria-label="Illustrative battery history chart">
-            <path d="M0 25H400 M0 60H400 M0 95H400"
-                  stroke="#35574a" fill="none"/>
-            <path d="M0 84L35 79 70 86 105 62 140 67 175 43 210 48 245 29 280 39 315 20 350 27 400 12V110H0Z"
-                  fill="#80e8b1" opacity=".12"/>
-            <path d="M0 84L35 79 70 86 105 62 140 67 175 43 210 48 245 29 280 39 315 20 350 27 400 12"
-                  stroke="#80e8b1" stroke-width="3"
-                  stroke-linejoin="round" fill="none"/>
-        </svg>
-
-        <p class="small">Illustrative readings, not an actual app screenshot.</p>
-    </div>
-</section>
-
-<section class="section" id="features">
-    <div class="eyebrow">Know your battery better</div>
-    <h2>Everything that matters, in one place.</h2>
-
-    <div class="cards">
-
-        <article class="card">
-            <div class="symbol">⚡</div>
-            <h3>Live battery readings</h3>
-            <p>
-                See charge level, voltage, current, power,
-                temperature and individual cell readings.
-            </p>
-        </article>
-
-        <article class="card">
-            <div class="symbol">◎</div>
-            <h3>Monitor from anywhere</h3>
-            <p>
-                Check your battery over home Wi-Fi or the
-                internet, even when you are away from home.
-            </p>
-        </article>
-
-        <article class="card">
-            <div class="symbol">↗</div>
-            <h3>Battery history</h3>
-            <p>
-                Understand your charging and power usage
-                with historical readings, charts and CSV files.
-            </p>
-        </article>
-
-        <article class="card">
-            <div class="symbol">▥</div>
-            <h3>Individual battery cells</h3>
-            <p>
-                View individual cell voltages and keep an eye
-                on differences between your battery cells.
-            </p>
-        </article>
-
-        <article class="card">
-            <div class="symbol">☁</div>
-            <h3>Optional cloud backup</h3>
-            <p>
-                Back up your battery history to your own
-                Google Drive and restore it on other devices.
-            </p>
-        </article>
-
-        <article class="card">
-            <div class="symbol">▣</div>
-            <h3>Phone and computer</h3>
-            <p>
-                Monitor your battery from your Android phone
-                or Windows computer.
-            </p>
-        </article>
-
-    </div>
-</section>
-
-<section class="section" id="compatibility">
-    <div class="eyebrow">Battery compatibility</div>
-    <h2>Made for lithium batteries.</h2>
-
-    <p>
-        Designed for lithium batteries equipped with a
-        compatible Bluetooth battery management system (BMS).
-    </p>
-
-    <div class="brands">
-        <span>JK BMS</span>
-        <span>JBD</span>
-        <span>Daly</span>
-        <span>ANT</span>
-        <span>LiTime</span>
-    </div>
-
-    <p class="small">
-        Tested with JK BMS. Other listed brands can be tried,
-        but compatibility has not been verified by us.
-        Compatibility may vary by battery model.
-    </p>
-</section>
-
-<section class="section split" id="setup">
-
-    <div>
-        <div class="eyebrow">Getting started</div>
-        <h2>From Bluetooth to anywhere.</h2>
-
-        <p>
-            You no longer need to stand next to your battery
-            every time you want to check it.
-        </p>
-
-        <p>
-            A small ESP32-S3 board stays near your battery
-            and sends its readings to your phone or computer.
-        </p>
-    </div>
-
-    <div>
-        <h3>Four simple steps</h3>
-
-        <ol class="steps">
-            <li>Install Lithium Battery Live on your phone or PC.</li>
-            <li>Get a compatible ESP32-S3 board.</li>
-            <li>Follow the app instructions to set up the board and connect it to Wi-Fi.</li>
-            <li>Start monitoring your battery from home or away.</li>
-        </ol>
-
-        <p class="small">
-            The board is purchased separately. A compatible
-            Bluetooth BMS is required for live battery monitoring.
-        </p>
-    </div>
-
-</section>
-
-<section class="section split">
-
-    <div>
-        <div class="eyebrow">Privacy by choice</div>
-        <h2>Your battery.<br>Your data.</h2>
-
-        <p>
-            No account with us. No ads. No tracking.
-            Your battery history is stored on your devices.
-        </p>
-
-        <p>
-            Google Drive backup is optional and uses the
-            app's own hidden storage area. The app cannot
-            access your other Google Drive files through
-            this permission.
-        </p>
-
-        <a href="privacy.html">Read our privacy policy</a>
-    </div>
-
-    <div>
-        <div class="eyebrow">Try before setting up</div>
-        <h2>Explore demo mode.</h2>
-
-        <p>
-            Don't have your board yet? Explore the app
-            using simulated battery readings and see
-            how battery monitoring works.
-        </p>
-
-        <p>
-            Live battery monitoring requires compatible
-            hardware and a completed setup.
-        </p>
-    </div>
-
-</section>
-
-<section class="section" id="faq">
-    <div class="eyebrow">Questions and answers</div>
-    <h2>Frequently asked questions</h2>
-
-    <details>
-        <summary>Can I monitor my battery when I am away from home?</summary>
-        <p>
-            Yes. Once your compatible board and internet
-            connection are configured, you can view your
-            battery readings remotely.
-        </p>
-    </details>
-
-    <details>
-        <summary>Do I need additional hardware?</summary>
-        <p>
-            Yes. Live monitoring requires a compatible
-            Bluetooth BMS and an ESP32-S3 board.
-            You purchase the board separately.
-        </p>
-    </details>
-
-    <details>
-        <summary>Can I use the app without a battery?</summary>
-        <p>
-            Yes. Demo mode lets you explore the app using
-            simulated battery readings.
-        </p>
-    </details>
-
-    <details>
-        <summary>Is this the official JK BMS app?</summary>
-        <p>
-            No. Lithium Battery Live is an independent
-            application published by FairHands. It is not
-            affiliated with any battery or BMS manufacturer.
-        </p>
-    </details>
-
-    <details>
-        <summary>Do I have to use Google Drive?</summary>
-        <p>
-            No. Google Drive backup is optional.
-            Battery monitoring does not require enabling
-            Google Drive backup.
-        </p>
-    </details>
-
-    <details>
-        <summary>How can I get help?</summary>
-        <p>
-            Email us at
-            <a href="mailto:fairhands.app@gmail.com">
-                fairhands.app@gmail.com
-            </a>
-            for setup assistance and support.
-        </p>
-    </details>
-</section>
-
-<section class="cta" id="download">
-    <div class="eyebrow">Get started today</div>
-    <h2>Take your battery with you.</h2>
-
-    <p>Download Lithium Battery Live for Android or Windows.</p>
-
-    <div class="actions">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.batterygateway.app">
-            Google Play
-        </a>
-
-        <a class="btn secondary" href="https://apps.microsoft.com/detail/9P3NL0CG0PXH">
-            Microsoft Store
-        </a>
-    </div>
-
-    <p class="small">
-        Already using a Windows PC?
-        <a href="ms-windows-store://pdp/?ProductId=9P3NL0CG0PXH">
-            Open directly in the Microsoft Store app
-        </a>
-    </p>
-</section>
-
+    <p class="fine">Free for Windows and Android. If Google Play says the app was not found, its public release is still on the way.</p>
+  </div>
+  <div class="devices">
+    <div class="pc"><img src="img/pc_status.webp" width="1600" height="1024" alt="The app on a PC: battery at 67 percent, charging with 726 watts, connected over the internet, with all eight cell voltages"></div><div class="base"></div>
+    <div class="phone"><img src="img/phone_status.webp" width="780" height="1600" alt="The same battery in the app on a phone"></div>
+  </div>
 </main>
+</div>
+</div>
 
-<footer>
+<section class="band"><div class="in">
+  <h2>How it gets past Bluetooth</h2>
+  <p>A small ESP32-S3 board stays near the battery. It does the Bluetooth part and passes the readings on.</p>
+  <ol class="path">
+    <li data-by="Bluetooth"><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="22" width="68" height="50" rx="9" fill="#071f4d"/><rect x="18" y="13" width="13" height="10" rx="3" fill="#071f4d"/><rect x="53" y="13" width="13" height="10" rx="3" fill="#071f4d"/><rect x="15" y="29" width="54" height="36" rx="5" fill="#e6f3ff"/><rect x="15" y="29" width="37" height="36" rx="5" fill="#35c871"/></svg><h3>Your battery</h3><p>With a Bluetooth BMS.</p></li>
+    <li data-by="Wi-Fi"><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="22" y="6" width="40" height="72" rx="6" fill="#0a5be0"/><path d="M16 22h6M16 34h6M16 46h6M16 58h6M62 22h6M62 34h6M62 46h6M62 58h6" stroke="#c99a2e" stroke-width="5"/><rect x="28" y="12" width="28" height="30" rx="3" fill="#cdd6e2"/><path d="M33 19h18v7H33v7h18" fill="none" stroke="#7b8aa0" stroke-width="2.5"/><circle cx="42" cy="56" r="4" fill="#5fe08d"/><rect x="34" y="68" width="16" height="10" rx="2" fill="#cdd6e2"/></svg><h3>The board</h3><p>Keeps about the last two days, even while your phone is off.</p></li>
+    <li data-by="Internet"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M22 66a18 18 0 0 1-1-36 25 25 0 0 1 47-2 19 19 0 0 1-3 38z" fill="#2196ff"/><path d="M29 44a21 21 0 0 1 29 0M36 52a11 11 0 0 1 15 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><h3>Our relay</h3><p>Passes readings on and does not store them.</p></li>
+    <li><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="4" y="16" width="64" height="44" rx="5" fill="#071f4d"/><rect x="9" y="21" width="54" height="34" rx="2" fill="#2196ff"/><rect x="0" y="60" width="72" height="6" rx="3" fill="#8d9bb0"/><rect x="52" y="28" width="28" height="50" rx="6" fill="#071f4d" stroke="#fff" stroke-width="3"/><rect x="57" y="34" width="18" height="36" rx="2" fill="#5fe08d"/></svg><h3>Our app</h3><p>On your PC or phone, at home or far away.</p></li>
+  </ol>
+</div></section>
 
-    <a class="brand" href="./" style="margin-bottom:18px">
-        <img src="icon512.png" alt="">
-        Lithium Battery Live
-    </a>
+<section class="band dark" id="features"><div class="in two">
+  <div>
+    <h2>Ask AI what your battery is telling you</h2>
+    <p>One tap turns up to 30 days of readings into a short text with ready questions. Give it to your own ChatGPT, Gemini or Claude. A free account is enough.</p>
+    <ul class="asks">
+      <li>Does the battery look healthy?</li>
+      <li>Is one cell different from the others?</li>
+      <li>When do I use the most power?</li>
+      <li>What should I keep an eye on?</li>
+    </ul>
+    <p class="note">The text holds numbers and times from the battery, plus any question you type. Your name, Wi-Fi and PIN are not in it. AI can be wrong, so check before you change anything.</p>
+  </div>
+  <div class="pic"><div class="phone"><img loading="lazy" src="img/phone_ai.webp" width="780" height="1600" alt="The Ask AI page: choose the days, type your own question, share it with your AI app"></div></div>
+</div><div class="in proof">
+  <h3>What ChatGPT answered about a real battery</h3>
+  <p>These are parts of its own replies to readings from the app, December 2026.</p>
+  <div class="answers">
+    <figure style="--r:0.6991"><img loading="lazy" src="img/ai_health.webp" width="481" height="688" alt="ChatGPT answer: generally healthy, 0 alarms, highest temperature 25.1 °C, largest cell difference 80 mV, worth monitoring"><figcaption><b>Is it healthy?</b>The verdict first, with the numbers behind it.</figcaption></figure>
+    <figure style="--r:0.7265"><img loading="lazy" src="img/ai_cells.webp" width="958" height="1319" alt="ChatGPT chart of eight cells against the battery average, with cell 3 at minus 1.9 and cell 5 at minus 2.6 millivolts"><figcaption><b>Is a cell different?</b>It picked out cells 3 and 5, by a few thousandths of a volt.</figcaption></figure>
+    <figure style="--r:0.4186"><img loading="lazy" src="img/ai_backup.webp" width="481" height="1149" alt="ChatGPT backup calculator: 300 watts from 100 to 30 percent, estimated 18 hours 45 minutes"><figcaption><b>How long does it last?</b>An estimate for a chosen load.</figcaption></figure>
+  </div>
+  <div class="answers">
+    <figure style="--r:1.0508"><img loading="lazy" src="img/ai_hours.webp" width="476" height="453" alt="ChatGPT chart of average battery use per hour, highest between 3 PM and 11 PM"><figcaption><b>When do I use the most?</b>From 3 PM to 11 PM, hour by hour.</figcaption></figure>
+    <figure style="--r:1.1037"><img loading="lazy" src="img/ai_days.webp" width="958" height="868" alt="ChatGPT chart of energy charged and used per day, up to 5.03 kWh used on 24 December"><figcaption><b>How much do I use on a day?</b>Charged and used, day by day.</figcaption></figure>
+    <figure style="--r:1.2211"><img loading="lazy" src="img/ai_final.webp" width="475" height="389" alt="ChatGPT final assessment: operation good, resting cell balance excellent, balance near full charge monitor, temperature excellent, cells 3 and 5 monitor, no alarms, storage capacity unverified"><figcaption><b>What should I keep an eye on?</b>A clear list, also of what it could not check.</figcaption></figure>
+  </div>
+</div></section>
 
-    <p>Published by FairHands.</p>
+<section class="band ice"><div class="in two">
+  <div class="pic"><div class="phone"><img loading="lazy" src="img/phone_settings.webp" width="780" height="1600" alt="Voltage protection settings of a JK BMS, opened over the internet"></div></div>
+  <div>
+    <div class="big">43</div>
+    <h2>JK BMS settings you can change over the internet</h2>
+    <p>Charge voltage, protection limits, balancing, temperatures: open the setting, type the new value and confirm it with the settings password of your BMS. No need to stand next to the battery.</p>
+    <p>Before the first change, the board keeps a copy of all your settings.</p>
+    <p class="note">For JK BMS. A wrong value can switch the battery off. If your home internet goes off with it, you cannot undo that from away.</p>
+  </div>
+</div></section>
 
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="mailto:fairhands.app@gmail.com">Contact &amp; Support</a>
+<section class="band"><div class="in two">
+  <div>
+    <h2>Every cell has a history</h2>
+    <p>Follow each cell through a day, a week, a month or everything you have recorded. The app points out which cell runs highest, which one lags, and how far apart they are.</p>
+    <p>A colour tells you at a glance whether the gap is fine or worth watching. Temperatures and energy per day are there too.</p>
+  </div>
+  <div class="pic"><div class="phone"><img loading="lazy" src="img/phone_cells.webp" width="780" height="1600" alt="Chart of all cell voltages over one day, with the highest and lowest cell in colour"></div></div>
+</div></section>
 
-    <p>
-        Lithium Battery Live is an independent application.
-        It is not made, approved, endorsed or supported by
-        JK BMS or any other battery or BMS manufacturer.
-        All brand names belong to their respective owners.
-    </p>
+<section class="band sky"><div class="in two">
+  <div>
+    <h2>It tells you, so you don't have to look</h2>
+    <p>Choose what you want to hear about, and set your own limits for charge, temperature and cell gap.</p>
+    <p class="note">While the phone app is closed, it looks about every 15 minutes, so a notification can come a little later.</p>
+  </div>
+  <ul class="tells">
+    <li><img src="icon512.png" width="44" height="44" alt=""><span><b>Battery full</b>It reached 100% at 1:12 PM.</span></li>
+    <li><img src="icon512.png" width="44" height="44" alt=""><span><b>Battery stopped supplying the house</b>Since 11:40 PM, at 40%. Another source probably took over, such as the grid or solar.</span></li>
+    <li><img src="icon512.png" width="44" height="44" alt=""><span><b>Battery low</b>It went down to 20% at 5:35 AM.</span></li>
+    <li><img src="icon512.png" width="44" height="44" alt=""><span><b>Cells are far apart</b>The highest and lowest cell differ by 104 mV at 12:50 PM. Near a full charge a short difference is normal.</span></li>
+  </ul>
+</div></section>
 
-    <p>© 2026 FairHands. All rights reserved.</p>
+<section class="band"><div class="in">
+  <div class="two">
+    <div>
+      <h2>Your history stays yours</h2>
+      <p>Readings are kept on your own phone and PC for as long as you like. There is no account with us, no ads and no tracking.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="pic" style="padding:0 3%"><div class="pc"><img loading="lazy" src="img/pc_history.webp" width="1600" height="1024" alt="State of charge and power over one day, on a PC"></div><div class="base"></div></div>
+  </div>
+  <div class="own">
+    <div><h3>No day limit</h3><p>Keep a week, a year or everything. You decide.</p></div>
+    <div><h3>Files for Excel</h3><p>Save the history as CSV files and use them as you like.</p></div>
+    <div><h3>Your own Google Drive</h3><p>An optional backup. The app sees only its own hidden folder there.</p></div>
+    <div><h3>Phone and PC together</h3><p>At home, they fill in each other's missing days.</p></div>
+  </div>
+</div></section>
 
-</footer>
+<section class="band ice" id="setup"><div class="in">
+  <h2>What you need</h2>
+  <ul class="own need">
+    <li><h3>A battery with a Bluetooth BMS</h3><p id="compatibility">Made for JK BMS and tested with it. JBD, Daly, ANT and LiTime can be selected, but we have not tested them.</p></li>
+    <li><h3>An ESP32-S3 board</h3><p>With 16 MB flash and 8 MB PSRAM. Shops call it N16R8. Buy it from any seller, or <a href="mailto:fairhands.app@gmail.com?subject=ESP32-S3%20board">ask us for one</a>.</p></li>
+    <li><h3>A USB data cable</h3><p>One that fits the board, usually USB-C. Some cables only charge; those will not do.</p></li>
+    <li><h3>Wi-Fi near the battery</h3><p>And any USB charger to power the board there.</p></li>
+  </ul>
+  <h2 class="once">Set it up once</h2>
+  <div class="two ways">
+    <div>
+      <h3>All on a Windows PC</h3>
+      <ol class="do">
+        <li>Install the app and connect the board to the PC with the USB data cable.</li>
+        <li>Choose <b>Set up a board</b>. The app loads the board's software. Microsoft Edge must be on the PC for this.</li>
+        <li>Enter your Wi-Fi and choose a PIN.</li>
+        <li>Plug the board into a charger near the battery and pick your battery from the list.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>With your Android phone</h3>
+      <ol class="do">
+        <li>A new board gets its software from a Windows PC, one time. Stop there when the PC shows the setup code.</li>
+        <li>Plug the board into a charger near the battery and wait until its light blinks purple.</li>
+        <li>On the phone choose <b>Set up a board</b> and enter the setup code.</li>
+        <li>Enter your Wi-Fi, choose a PIN and pick your battery from the list.</li>
+      </ol>
+      <!-- SWITCH ON when an app that loads the board from the phone is released: replace the list above with this one and delete the "Coming" paragraph below.
+      <ol class="do">
+        <li>Connect the board to the phone with a USB-C to USB-C data cable.</li>
+        <li>Choose <b>Set up a board</b>. The app loads the board's software. No PC is needed.</li>
+        <li>Enter your Wi-Fi and choose a PIN.</li>
+        <li>Plug the board into a charger near the battery and pick your battery from the list.</li>
+      </ol>
+      -->
+      <p class="soon"><b>Coming: no PC needed.</b> We are testing how to load a new board straight from an Android phone, with a USB-C to USB-C data cable. It is not in the app yet.</p>
+    </div>
+  </div>
+  <p class="demo">No board yet? Press <b>Try the demo</b> in the app and look around with sample data.</p>
+</div></section>
 
+<section class="band" id="faq"><div class="in">
+  <h2>Questions</h2>
+  <details><summary>Can I still use the maker's own Bluetooth app?</summary><p>Yes, but not at the same moment. Most BMS accept one Bluetooth connection at a time. Release the battery in our app, use the other one, and recording starts again by itself.</p></details>
+  <details><summary>Does it cost anything?</summary><p>The app is free. The only extra is the ESP32-S3 board. Buy it from any seller, or ask us for one at <a href="mailto:fairhands.app@gmail.com?subject=ESP32-S3%20board">fairhands.app@gmail.com</a>.</p></details>
+  <details><summary>What happens when my internet at home is down?</summary><p>You cannot reach the battery from away until it is back. The board goes on recording as long as it has power and keeps about the last two days.</p></details>
+  <details><summary>Is this the official JK BMS app?</summary><p>No. Lithium Battery Live is an independent app published by FairHands.</p></details>
+  <details><summary>Can I rely on it to protect my battery?</summary><p>No. It shows what the BMS reports, and readings can be late or missing. Protection is the job of the BMS itself.</p></details>
+  <details><summary>Where do I get help?</summary><p>Write to <a href="mailto:fairhands.app@gmail.com">fairhands.app@gmail.com</a>.</p></details>
+</div></section>
+
+<section class="band dark get" id="download"><div class="in">
+  <img src="icon512.png" width="112" height="112" alt="">
+  <h2>Take your battery with you</h2>
+  <p>Free for Windows 10 and 11, and for Android 8 or newer. The demo works without a board.</p>
+  <div class="get2" style="margin-top:26px;justify-content:center"><a class="btn" href="https://apps.microsoft.com/detail/9P3NL0CG0PXH"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.4v9.4H2zM12.6 2H22v9.4h-9.4zM2 12.6h9.4V22H2zM12.6 12.6H22V22h-9.4z"/></svg>Microsoft Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.batterygateway.app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2.6v18.8c0 .8.9 1.3 1.6.8l14-9.4a1 1 0 0 0 0-1.6l-14-9.4C5.9 1.3 5 1.8 5 2.6z"/></svg>Google Play</a></div>
+</div></section>
+
+<footer><div class="in">
+  <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:fairhands.app@gmail.com">fairhands.app@gmail.com</a>
+  <p>App screens and notifications on this page show sample data. The ChatGPT answers are about a real battery. ChatGPT is a product of OpenAI, which has no part in this app.</p>
+  <p>Lithium Battery Live is an independent app. It is not made, approved, endorsed or supported by JK BMS or any other battery or BMS manufacturer. All brand names belong to their respective owners.</p>
+  <p>© 2026 FairHands. All rights reserved.</p>
+</div></footer>
 </body>
 </html>
