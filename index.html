@@ -100,7 +100,7 @@ figure img{width:100%;border-radius:20px;box-shadow:0 0 0 1px #ffffff2e}figcapti
 .own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:48px}.own p{font-size:16px;color:var(--soft);margin:0}
 ul.need{margin:32px 0 0;padding:0;list-style:none}
 .once{margin-top:clamp(56px,7vw,88px)}.ways{align-items:start;margin-top:30px}.ways h3{font-size:1.35rem;margin-bottom:16px}
-.soon{background:#fff;border-radius:16px;padding:16px 20px;font-size:16px;margin:8px 0 0}.demo{margin:32px 0 0}
+.help{background:#fff;border-radius:22px;padding:clamp(22px,3vw,36px);margin-top:44px}.help>h3{font-size:1.35rem;margin-bottom:12px}.help>p{max-width:75ch}.help summary{min-height:44px}.help ol.do{padding-top:6px}.help ul{padding-left:1.1em;margin:8px 0 0}.help ul li{padding:5px 0}.demo{margin:32px 0 0}
 ol.do{margin:0;padding-left:1.4em}ol.do li{padding:0 0 14px 8px}ol.do li::marker{font-weight:800;color:var(--blue)}
 details{border-top:1px solid #d5dfec}details:last-of-type{border-bottom:1px solid #d5dfec}
 summary{cursor:pointer;font-weight:650;padding:17px 0;font-size:1.1rem}details p{color:var(--soft);padding-bottom:6px}
@@ -243,9 +243,9 @@ footer{background:#051738;color:#b9cbea;padding:44px max(5vw,20px);font-size:15p
   <h2>What you need</h2>
   <ul class="own need">
     <li><h3>A battery with a Bluetooth BMS</h3><p id="compatibility">Made for JK BMS and tested with it. JBD, Daly, ANT and LiTime can be selected, but we have not tested them.</p></li>
-    <li><h3>An ESP32-S3 board</h3><p>With 16 MB flash and 8 MB PSRAM. Shops call it N16R8. Buy it from any seller, or <a href="mailto:fairhands.app@gmail.com?subject=ESP32-S3%20board">ask us for one</a>.</p></li>
-    <li><h3>A USB data cable</h3><p>One that fits the board, usually USB-C. Some cables only charge; those will not do.</p></li>
-    <li><h3>Wi-Fi near the battery</h3><p>And any USB charger to power the board there.</p></li>
+    <li><h3>An ESP32-S3 board</h3><p>Best with 16 MB flash and 8 MB PSRAM. Shops call it N16R8. N8R8 and N4R8 should work too. We have not tested those on a real board, and they keep a shorter history. Buy it from any seller, or <a href="mailto:fairhands.app@gmail.com?subject=ESP32-S3%20board">ask us for one</a>.</p></li>
+    <li><h3>A USB data cable</h3><p>For a phone, USB-C to USB-C. For a PC, one that fits both. Some cables only charge; those will not do.</p></li>
+    <li><h3>Wi-Fi near the battery</h3><p>A 2.4 GHz network; the board cannot use 5 GHz. And any USB charger to power the board there.</p></li>
   </ul>
   <h2 class="once">Set it up once</h2>
   <div class="two ways">
@@ -259,23 +259,41 @@ footer{background:#051738;color:#b9cbea;padding:44px max(5vw,20px);font-size:15p
       </ol>
     </div>
     <div>
-      <h3>With your Android phone</h3>
+      <h3>With your Android phone alone</h3>
       <ol class="do">
-        <li>A new board gets its software from a Windows PC, one time. Stop there when the PC shows the setup code.</li>
-        <li>Plug the board into a charger near the battery and wait until its light blinks purple.</li>
-        <li>On the phone choose <b>Set up a board</b> and enter the setup code.</li>
-        <li>Enter your Wi-Fi, choose a PIN and pick your battery from the list.</li>
-      </ol>
-      <!-- SWITCH ON when an app that loads the board from the phone is released: replace the list above with this one and delete the "Coming" paragraph below.
-      <ol class="do">
-        <li>Connect the board to the phone with a USB-C to USB-C data cable.</li>
-        <li>Choose <b>Set up a board</b>. The app loads the board's software. No PC is needed.</li>
-        <li>Enter your Wi-Fi and choose a PIN.</li>
+        <li>Open the app, choose <b>Set up a board</b> and connect the board to the phone with a USB-C to USB-C data cable.</li>
+        <li>Press <b>Connect</b> when the app sees the board, and OK when Android asks. The app then loads the board's software, in about 2 minutes.</li>
+        <li>Enter your Wi-Fi and choose a PIN. The phone must be on the same Wi-Fi.</li>
         <li>Plug the board into a charger near the battery and pick your battery from the list.</li>
       </ol>
-      -->
-      <p class="soon"><b>Coming: no PC needed.</b> We are testing how to load a new board straight from an Android phone, with a USB-C to USB-C data cable. It is not in the app yet.</p>
     </div>
+  </div>
+  <div class="help" id="usb">
+    <h3>Which USB socket, and is a driver needed?</h3>
+    <p>Some boards have two USB sockets. Use either one. If the board is not found, try the other one. Windows often finds the driver by itself. A phone needs none.</p>
+    <details><summary>The board is not in the list on my PC</summary>
+      <ol class="do">
+        <li>Take another USB cable. Many only charge.</li>
+        <li>Take the board's other USB socket, if it has two.</li>
+        <li>Keep the board plugged in and the internet on. Open Settings, <b>Windows Update</b>, Advanced options, <b>Optional updates</b>, and install what is listed there for USB, serial or ports.</li>
+        <li>Still nothing? Get the driver from the maker of the board's USB chip. The name is on the small chip next to the socket, or in the shop's description:
+          <ul>
+            <li><a href="https://www.wch-ic.com/downloads/CH343SER_EXE.html">CH343 or CH9102</a> (WCH)</li>
+            <li><a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">CH340 or CH341</a> (WCH)</li>
+            <li><a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers">CP2102 or CP2104</a> (Silicon Labs)</li>
+            <li><a href="https://ftdichip.com/drivers/vcp-drivers/">FTDI</a></li>
+          </ul></li>
+      </ol>
+    </details>
+    <details><summary>My phone does not find the board</summary>
+      <ol class="do">
+        <li>Take another USB-C to USB-C cable. Many only charge.</li>
+        <li>Take the board's other USB socket, if it has two.</li>
+        <li>Turn the plug around, or pull the cable out and plug it in again. Press OK when Android asks.</li>
+        <li>Some phones need "OTG" switched on in their settings.</li>
+        <li>Still nothing? Set the board up on a Windows PC.</li>
+      </ol>
+    </details>
   </div>
   <p class="demo">No board yet? Press <b>Try the demo</b> in the app and look around with sample data.</p>
 </div></section>
@@ -283,6 +301,7 @@ footer{background:#051738;color:#b9cbea;padding:44px max(5vw,20px);font-size:15p
 <section class="band" id="faq"><div class="in">
   <h2>Questions</h2>
   <details><summary>Can I still use the maker's own Bluetooth app?</summary><p>Yes, but not at the same moment. Most BMS accept one Bluetooth connection at a time. Release the battery in our app, use the other one, and recording starts again by itself.</p></details>
+  <details><summary>What if I get a new Wi-Fi or forget the PIN?</summary><p>Connect the board to the app with the USB data cable again, choose <b>Set up a board</b> and follow the steps. Your battery history stays. Afterwards every phone and PC signs in with the new PIN.</p></details>
   <details><summary>Does it cost anything?</summary><p>The app is free. The only extra is the ESP32-S3 board. Buy it from any seller, or ask us for one at <a href="mailto:fairhands.app@gmail.com?subject=ESP32-S3%20board">fairhands.app@gmail.com</a>.</p></details>
   <details><summary>What happens when my internet at home is down?</summary><p>You cannot reach the battery from away until it is back. The board goes on recording as long as it has power and keeps about the last two days.</p></details>
   <details><summary>Is this the official JK BMS app?</summary><p>No. Lithium Battery Live is an independent app published by FairHands.</p></details>
