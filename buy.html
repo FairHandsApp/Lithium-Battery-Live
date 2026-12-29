@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://battery-activation.batterygateway.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0a5be0">
 <title>Buy Lithium Battery Live for your board</title>
-<meta name="description" content="Buy the Lithium Battery Live app for your board after the free trial. Pay once for each board with Easypaisa.">
+<meta name="description" content="Buy the Lithium Battery Live app for your board after the free trial. One-time software activation for one board. Pay with Easypaisa.">
 <link rel="canonical" href="https://fairhandsapp.github.io/Lithium-Battery-Live/buy.html">
 <link rel="icon" href="icon512.png">
 <style>
@@ -30,7 +30,7 @@ dl{background:#e6f3ff;border-radius:18px;padding:18px 20px;margin:0 0 16px;displ
 <header><a href="./"><img src="icon512.png" width="42" height="42" alt="">Lithium Battery Live</a></header>
 <main>
 <h1>Buy the app for your board</h1>
-<p>You pay once for each board. Your battery history stays as it is.</p>
+<p>One-time software activation fee. No recurring subscription. Hardware is not included. Your battery history stays intact.</p>
 <p id="price" role="status">Loading the price...</p>
 <noscript><p>This page needs JavaScript. Or write to <a href="mailto:fairhands.app@gmail.com">fairhands.app@gmail.com</a>.</p></noscript>
 <form id="find" hidden>
@@ -89,7 +89,7 @@ $('find').onsubmit=async e=>{e.preventDefault();if(sending)return;reset();const 
  if(!j.open)return closed();
  if(j.state=='full'){say.textContent='This board is activated for good already. There is nothing to pay.';return}
  if(j.state=='unknown'){say.textContent='We do not know this number. Please compare it with the app. Do not pay before the number is right.';return}
- $('price').textContent='Price: '+rs(j.price)+' for each board.';say.textContent='This number is on our list.';choose({board:j.board,terms:j.terms,price:j.price,account:j.account,name:j.name},j.state)};
+ $('price').textContent='Price: '+rs(j.price)+' - Lifetime activation of Lithium Battery Live for one board.';say.textContent='This number is on our list.';choose({board:j.board,terms:j.terms,price:j.price,account:j.account,name:j.name},j.state)};
 $('pay').onsubmit=async e=>{e.preventDefault();if(!deal||sending)return;const d=deal,say=$('paysay'),b=$('pay').querySelector('button'),code=$('code').value.toUpperCase().replace(/[\s-]/g,'');
  if(!/^[0-9A-Z]{6,30}$/.test(code)){say.textContent='Enter the transaction ID that Easypaisa shows. It has only digits and letters.';return}
  // While this is on its way nothing on the page can be changed, so the answer always belongs to what is shown.
@@ -99,6 +99,6 @@ $('pay').onsubmit=async e=>{e.preventDefault();if(!deal||sending)return;const d=
  sending=b.disabled=$('board').disabled=$('code').disabled=false};
 // Another tab was shown where to pay, or has sent the payment number: what stands here may be old.
 addEventListener('storage',e=>{if(e.key!=KEPT||sending||$('mine').hidden&&$('pay').hidden)return;if(!$('pay').hidden&&kept().some(k=>same(k,deal)))return;if(!$('pay').hidden&&$('code').value)return;reset();$('findsay').textContent='Something was done for a payment in another tab. Press Continue before you pay.'});
-ask({}).then(j=>{if(!j.open)return closed();$('price').textContent='Price: '+rs(j.price)+' for each board.';$('find').hidden=false},e=>$('price').textContent=e.message);
+ask({}).then(j=>{if(!j.open)return closed();$('price').textContent='Price: '+rs(j.price)+' - Lifetime activation of Lithium Battery Live for one board.';$('find').hidden=false},e=>$('price').textContent=e.message);
 </script>
 </body></html>
