@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://battery-activation.batterygateway.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0a5be0">
+<title>Buy Lithium Battery Live for your board</title>
+<meta name="description" content="Buy the Lithium Battery Live app for your board after the free trial. Pay once for each board with Easypaisa.">
+<link rel="canonical" href="https://fairhandsapp.github.io/Lithium-Battery-Live/buy.html">
+<link rel="icon" href="icon512.png">
+<style>
+@font-face{font-family:Figtree;src:url(img/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#0b1f3f;font:400 17px/1.6 Figtree,system-ui,sans-serif}
+header{background:#0a5be0;padding:18px 20px}header a{display:flex;align-items:center;gap:12px;max-width:640px;margin:auto;color:#fff;font-weight:750;text-decoration:none}header img{border-radius:10px}
+main{max-width:680px;margin:auto;padding:36px 20px 64px}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}h2{font-size:1.3rem;line-height:1.3;margin:36px 0 8px}
+p{margin:0 0 14px}a{color:#0a5be0}.soft{color:#4a5b78;font-size:16px}
+label{display:block;font-weight:650;margin:0 0 6px}
+input{font:inherit;width:100%;padding:13px 14px;border:1px solid #7f8fa8;border-radius:12px;background:#fff;color:inherit;margin-bottom:12px}
+button{font:inherit;font-weight:750;min-height:52px;padding:12px 24px;border:0;border-radius:14px;background:#5fe08d;color:#06291a;cursor:pointer}button:disabled{opacity:.6;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+button.second{background:#dfe8f5;color:#0b1f3f}#choices button,#beforewhat button{display:block;width:100%;margin-bottom:10px}
+.say{min-height:1.6em;font-weight:600;margin-top:12px}.say:empty{min-height:0;margin:0}
+dl{background:#e6f3ff;border-radius:18px;padding:18px 20px;margin:0 0 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dt{color:#4a5b78}dd{margin:0;font-weight:750;overflow-wrap:anywhere;user-select:all}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="icon512.png" width="42" height="42" alt="">Lithium Battery Live</a></header>
+<main>
+<h1>Buy the app for your board</h1>
+<p>You pay once for each board. Your battery history stays as it is.</p>
+<p id="price" role="status">Loading the price...</p>
+<noscript><p>This page needs JavaScript. Or write to <a href="mailto:fairhands.app@gmail.com">fairhands.app@gmail.com</a>.</p></noscript>
+<form id="find" hidden>
+<h2>1. Enter your board number</h2>
+<p class="soft">The app shows it when the trial has ended, and on the Board page. It has 12 digits and letters.</p>
+<label for="board">Board number</label><input id="board" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="aabbccddeeff">
+<button>Continue</button><p class="say" id="findsay" role="status"></p>
+</form>
+<section id="mine" hidden>
+<h2>2. Is this your board?</h2>
+<p>Compare <b class="nr"></b> with the number in your app, digit by digit. A payment counts only for this board.</p>
+<p id="note"></p>
+<div id="choices"></div>
+</section>
+<form id="pay" hidden>
+<h2 id="payhead"></h2>
+<dl><dt>For board</dt><dd class="nr"></dd><dt>Amount</dt><dd id="amount"></dd><dt>Easypaisa number</dt><dd id="account"></dd><dt id="namet">Account name</dt><dd id="name"></dd></dl>
+<p class="soft" id="paynote"></p>
+<h2>Send us the payment number</h2>
+<p class="soft">Easypaisa shows a transaction ID when you have paid, and also in its message to you. Enter it here.</p>
+<label for="code">Transaction ID</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+<button>Send</button><p class="say" id="paysay" role="status"></p>
+</form>
+<section id="before" hidden><h2>Have you paid already?</h2><p>This device was shown where to pay. If you have paid, do not pay again. Send us the payment number.</p><div id="beforewhat"></div></section>
+<h2>You have paid, and something is not right?</h2>
+<p>Do not pay again. Write to <a href="mailto:fairhands.app@gmail.com?subject=Paid%20for%20Lithium%20Battery%20Live">fairhands.app@gmail.com</a> and name your board number and the transaction ID.</p>
+<h2>Questions, or outside Pakistan?</h2>
+<p>Write to <a href="mailto:fairhands.app@gmail.com?subject=Buying%20Lithium%20Battery%20Live">fairhands.app@gmail.com</a> and name your board number.</p>
+</main>
+<script>
+// Asks our activation server, which says where to pay only for a board that it knows. No payment runs through this page.
+// `deal` is what the payer sees: board and terms from one answer, never from the field above. Only that is sent, by the name of the terms, so a price
+// that changes in between does not matter. It is kept on this device until the payment number is sent, because the page may be closed while somebody pays.
+const SERVER='https://battery-activation.batterygateway.workers.dev',$=i=>document.getElementById(i),KEPT='paying';let deal=null,asked=0,sending=false;
+const ask=async o=>{let r;try{r=await fetch(SERVER+'/v1/pay',{method:'POST',body:JSON.stringify(o)})}catch(e){throw new Error('No answer. Check your internet and try again.')}const j=await r.json().catch(()=>({error:'No answer. Try again later.'}));if(j.error)throw new Error(j.error);return j};
+const rs=n=>'Rs '+n.toLocaleString('en'),good=k=>k&&/^[0-9a-f]{12}$/.test(k.board)&&/^[0-9a-f]{16}$/.test(k.terms)&&Number.isInteger(k.price)&&typeof k.account=='string'&&typeof k.name=='string';
+// Everything that was shown and not yet answered with a payment number, newest first.
+const kept=()=>{try{return JSON.parse(localStorage.getItem(KEPT)).filter(good)}catch(e){return[]}},store=l=>{try{localStorage.setItem(KEPT,JSON.stringify(l.slice(0,10)))}catch(e){}},same=(x,y)=>x.board==y.board&&x.terms==y.terms;
+const MAIL=(d,code)=>' Do not pay again. Write to fairhands.app@gmail.com and name the board number '+d.board+(code?' and the transaction ID '+code:'')+'.',WAIT='We have your payment number. Do not pay again. We check each payment by hand and then activate your board. If the app has stopped, press Check again in it later.';
+const number=d=>{for(const e of document.querySelectorAll('.nr'))e.textContent=d.board},press=(t,second,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.className=second?'second':'';x.onclick=()=>{if(!sending)f()};return x};
+function reset(){asked++;deal=null;for(const i of['mine','pay','before'])$(i).hidden=true;$('findsay').textContent=$('paysay').textContent='';$('code').value=''}
+function closed(){reset();$('find').hidden=true;$('price').textContent='Buying is not open now. Please write to us, also if you have paid already.';const l=kept();$('before').hidden=!l.length;$('beforewhat').replaceChildren(...l.map(k=>press('I have paid '+rs(k.price)+' to '+k.account+' for board '+k.board,false,()=>{reset();show(k,true)})))}
+// `paid`: the payer says that the money is sent. Only without that the page asks for money, and then it is noted first that it did.
+function show(d,paid){deal=d;$('mine').hidden=$('before').hidden=true;number(d);if(!paid)store([d,...kept().filter(k=>!same(k,d))]);
+ $('payhead').textContent=paid?'What you have paid':'Pay with Easypaisa';$('paynote').textContent=paid?'Do not pay again. If you paid another amount, or to another number, write to us instead.':'Pay only once. If this page closes, open it again and choose that you have paid.';
+ $('amount').textContent=rs(d.price);$('account').textContent=d.account;$('name').textContent=d.name;$('name').hidden=$('namet').hidden=!d.name;$('pay').hidden=false}
+// The way for those who have paid is always offered before the page asks for money. With a payment number that waits for our check it does not ask for money at all.
+function choose(d,state){number(d);const waiting=state=='waiting',missed=state=='missed',first=missed||kept().some(k=>k.board==d.board),seen=kept().filter(k=>k.board==d.board),paid=seen.length?seen.map(k=>press('Yes, and I have paid '+rs(k.price)+' to '+k.account,false,()=>show(k,true))):[press(waiting?'Yes, and I have another payment number':'Yes, and I have paid already',!waiting&&!missed,()=>show(d,true))],pay=press(first?'Yes, and I have not paid yet':'Yes, I want to pay now',first,()=>show(d,false));
+ $('note').textContent=waiting?'A payment number was already sent for this board. We check it by hand. Do not pay again. If you did not send it, write to us before you pay.':missed?'We did not find a payment with the number that was sent for this board. If you have paid, do not pay again: compare the transaction ID in Easypaisa and send it once more, or write to us.':seen.length?'This device was already shown where to pay for this board. If you have paid, do not pay again.':'';
+ $('choices').replaceChildren(...(waiting?paid:first?[...paid,pay]:[pay,...paid]));$('mine').hidden=false}
+$('board').oninput=reset;
+$('find').onsubmit=async e=>{e.preventDefault();if(sending)return;reset();const n=asked,say=$('findsay'),board=$('board').value.toLowerCase().replace(/[\s:-]/g,'');
+ if(!/^[0-9a-f]{12}$/.test(board)){say.textContent='A board number has 12 digits and letters from a to f.';return}
+ say.textContent='One moment...';let j;try{j=await ask({board})}catch(x){if(n==asked)say.textContent=x.message;return}
+ if(n!=asked)return; // the number was changed while we asked
+ if(!j.open)return closed();
+ if(j.state=='full'){say.textContent='This board is activated for good already. There is nothing to pay.';return}
+ if(j.state=='unknown'){say.textContent='We do not know this number. Please compare it with the app. Do not pay before the number is right.';return}
+ $('price').textContent='Price: '+rs(j.price)+' for each board.';say.textContent='This number is on our list.';choose({board:j.board,terms:j.terms,price:j.price,account:j.account,name:j.name},j.state)};
+$('pay').onsubmit=async e=>{e.preventDefault();if(!deal||sending)return;const d=deal,say=$('paysay'),b=$('pay').querySelector('button'),code=$('code').value.toUpperCase().replace(/[\s-]/g,'');
+ if(!/^[0-9A-Z]{6,30}$/.test(code)){say.textContent='Enter the transaction ID that Easypaisa shows. It has only digits and letters.';return}
+ // While this is on its way nothing on the page can be changed, so the answer always belongs to what is shown.
+ sending=b.disabled=$('board').disabled=$('code').disabled=true;say.textContent='One moment...';
+ try{const j=await ask({board:d.board,code,terms:d.terms});if(j.state=='waiting'){store(kept().filter(k=>k.board!=d.board));reset();$('board').value=d.board;(j.open?$('findsay'):$('price')).textContent=WAIT}else say.textContent=(j.state=='full'?'This board is activated for good already.':'We do not know this board number any more.')+' If you have paid:'+MAIL(d,code)}
+ catch(x){say.textContent=x.message+' You can press Send again. If it does not help:'+MAIL(d,code)}
+ sending=b.disabled=$('board').disabled=$('code').disabled=false};
+// Another tab was shown where to pay, or has sent the payment number: what stands here may be old.
+addEventListener('storage',e=>{if(e.key!=KEPT||sending||$('mine').hidden&&$('pay').hidden)return;if(!$('pay').hidden&&kept().some(k=>same(k,deal)))return;if(!$('pay').hidden&&$('code').value)return;reset();$('findsay').textContent='Something was done for a payment in another tab. Press Continue before you pay.'});
+ask({}).then(j=>{if(!j.open)return closed();$('price').textContent='Price: '+rs(j.price)+' for each board.';$('find').hidden=false},e=>$('price').textContent=e.message);
+</script>
+</body></html>
